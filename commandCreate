@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Check if a filename was provided
+if [ -z "$1" ]; then
+  echo "Usage: prog <filename>"
+  exit 1
+fi
+
+BIN_DIR="$HOME/.local/bin"
+FILE="$BIN_DIR/$1"
+
+# Create the bin directory if it doesn't exist
+mkdir -p "$BIN_DIR"
+
+# Create the file with a bash shebang
+if [ ! -f "$FILE" ]; then
+  echo "#!/usr/bin/env bash" > "$FILE"
+fi
+
+# Make it executable
+chmod +x "$FILE"
+
+# Open in vim
+vim "$FILE"
